@@ -44,6 +44,8 @@ video_tutorial_*.mp4
 video_tutorial_*.webm
 VIDEO_TUTORIAL_POS_SCRIPT.md
 Demo_Panduan_*
-Docs/
-scripts/
+Docs/*
+!Docs/readme/
+scripts/*
+!scripts/readme/
 temp_ref_inspect/

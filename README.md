@@ -1,8 +1,24 @@
+![Banner Digital Frontier: The Logic Escape. Konsol Pos 2 di jendela browser dan layar sambutan Pos 3 di ponsel, dengan data contoh](Docs/readme/banner.png)
+
 # PANDUAN PENGGUNAAN WEB MINIGAME STUDI KASUS ADHIGANA 2026
 **Tema:** DIGITAL FRONTIER  
 **Institusi:** Himpunan Mahasiswa Prodi Informatika, Universitas Bhinneka PGRI Tulungagung  
 
 Aplikasi web minigame interaktif ini dirancang untuk pos studi kasus mahasiswa baru (Maba) angkatan 2025/2026. Aplikasi beroperasi **100% OFFLINE** (tanpa butuh akses internet/WiFi) dan mendukung **Real-time Live Synchronization** antar-laptop via Cloud Firestore jika online, atau multi-tab offline via Web Storage API!
+
+---
+
+## 🖼️ Tampilan Game
+
+Semua gambar diambil dari tampilan asli game. Nama tim, skor, dan kode uniknya adalah **data contoh**, bukan hasil acara.
+
+**Alur satu pos, dari sambutan sampai investigasi**
+
+![Empat langkah permainan di Pos 2: layar sambutan, pemilihan tim, layar memuat, lalu konsol investigasi dengan bukti di kiri dan soal pilihan ganda di kanan](Docs/readme/alur-permainan.png)
+
+**Skor di pos dan klasemen di layar proyektor**
+
+![Kartu skor 80 dari 100 poin untuk tim contoh, di samping tabel klasemen berisi lima tim contoh](Docs/readme/skor-dan-klasemen.png)
 
 ---
 
@@ -79,3 +95,21 @@ Sistem telah dipisahkan menjadi file mandiri per stasiun pos agar sangat praktis
 - **"📊 LEADERBOARD":** Rekap nilai total realtime, monitoring skor kelompok, ekspor CSV/JSON, dan reset data (PIN: `2026`).
 - **"🎯 TUTORIAL PER POS":** Buka `video_tutorial_pos.html` dengan parameter `?pos=1`, `?pos=2`, `?pos=3`, `?pos=4` untuk panduan khusus stasiun pos & simulator interaktif.
 - **Sistem 100% Digital:** Pengerjaan, penilaian berbobot otomatis (100 Poin), dan sinkronisasi realtime ke central leaderboard tanpa memerlukan lembar kertas fisik.
+
+---
+
+## 🔄 Memperbarui Gambar README
+
+Butuh Node.js 18 ke atas dan Google Chrome. Playwright dipasang di folder sementara, jadi repo ini tetap tanpa dependensi. Di PowerShell, dari folder repo:
+
+```powershell
+npm install --prefix "$env:TEMP\adhigana-readme-tools" playwright-core
+node scripts/readme/render.mjs
+```
+
+Hasilnya ditulis ke `Docs/readme/`. Skrip menyalakan server lokal sendiri di port 4103 (ganti lewat variabel `PORT`) dan mematikannya setelah selesai.
+
+- **Firebase tidak tersentuh:** semua permintaan ke luar komputer diblokir, dan game berjalan dalam mode lokal.
+- **Data resmi tidak dipakai:** nama tim, nama pendamping, dan nilai diganti data contoh di memori. Berkas game tidak diubah.
+- **Kunci jawaban tidak ikut terfoto:** semua opsi diberi bobot sama. Hanya konsol Pos 2 yang difoto, dan hanya soal pertamanya. Konsol pos lain memuat cukup petunjuk untuk menjawab.
+- Kalau hanya mengubah tata letak di `scripts/readme/compose.mjs`, tambahkan `--compose-only` agar screenshot tidak diambil ulang.
